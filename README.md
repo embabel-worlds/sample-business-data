@@ -31,6 +31,21 @@ Load from `book/`. Read `csv/` when you want the data as its author shaped it, a
 workbooks never. Pin a tag, not `main`: a data edit must not be able to
 change a demo's answers silently.
 
+## Worlds walkthrough: why hasn't Contoso paid?
+
+From the repository root, run the walkthrough with Python 3 (no packages or credentials needed):
+
+    python3 demo_contoso.py
+
+Sales logged a routine quarterly-review email. The reason for the unpaid bill is in support:
+Contoso says it will not pay the invoice due June 10 until its CSV export is fixed. The script
+joins the CRM account, open case and open invoice by account key, checks the due date and
+prints the answer: **Contoso Ltd is withholding invoice INV-100754 over support case 1330.**
+If the records no longer support that answer, the command exits nonzero.
+
+This proves the story in the committed CSVs, not connectivity to HubSpot, Stripe or GitHub.
+It reads local files only; it uploads nothing and sends no email.
+
 ## Scale, and why the filler has to be good
 
 The 55 accounts in `book/` (the workbooks' 50 plus five the arcs add) are hand-authored so
