@@ -18,11 +18,25 @@ class ContosoWalkthroughTest(unittest.TestCase):
                          'Contoso Ltd is withholding invoice INV-100754 over support case 1330.'):
             self.assertIn(evidence, story)
 
+    def test_competing_withholding_case_is_not_silently_ignored(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            book = Path(tmp) / 'book'
+            shutil.copytree(BOOK, book)
+            name = 'support/cases.csv'
+            rows = read(book, name)
+            case = next(row for row in rows if row['source_id'] == '1330')
+            write(book, name, [*rows, dict(case, source_id='9999')])
+            with self.assertRaisesRegex(AssertionError, 'found 2'):
+                walkthrough(book)
+
     def test_changed_evidence_does_not_prove_the_story(self):
         for table, field, before, after in (
             ('crm/accounts', 'name', 'Contoso Ltd', 'Other Ltd'),
+            ('crm/emails', 'subject', 'Quarterly review', 'Other'),
+            ('crm/emails', 'direction', 'outbound', 'inbound'),
             ('billing/invoices', 'number', 'INV-100754', 'INV-100999'),
             ('billing/invoices', 'status', 'open', 'paid'),
+            ('billing/invoices', 'amount_due', '86000', '0'),
             ('billing/invoices', 'amount_paid', '0', '86000'),
             ('billing/invoices', 'due_on', '2026-06-10', '2026-06-11'),
             ('support/cases', 'account_key', 'contoso.example.com', 'other.example.com'),

@@ -37,10 +37,13 @@ From the repository root, run the walkthrough with Python 3 (no packages or cred
 
     python3 demo_contoso.py
 
+Use the `book/` shipped with the walkthrough. No released data tag has the required CRM
+emails: `v4` predates them. The book is pinned to commit `9edf34b499b5fe7431ba1f70642b46bbd0b89c8c`.
+
 Sales logged a routine quarterly-review email. The reason for the unpaid bill is in support:
 Contoso says it will not pay the invoice due June 10 until its CSV export is fixed. The script
-joins the CRM account, open case and open invoice by account key, checks the due date and
-prints the answer: **Contoso Ltd is withholding invoice INV-100754 over support case 1330.**
+finds the open case by the customer's words, then joins it to the CRM account and open
+invoice by account key. It checks the due date and prints the answer: **Contoso Ltd is withholding invoice INV-100754 over support case 1330.**
 If the records no longer support that answer, the command exits nonzero.
 
 This proves the story in the committed CSVs, not connectivity to HubSpot, Stripe or GitHub.
